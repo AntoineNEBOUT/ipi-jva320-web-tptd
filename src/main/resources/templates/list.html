@@ -47,15 +47,10 @@
         </tr>
         </thead>
         <tbody>
-        <tr>
-          <th scope="row">1</th>
-          <td>Jeanne Dupond</td>
-          <td><a href="/salaries/aide/2" class="btn btn-primary ember-view">Détail</a></td>
-        </tr>
-        <tr>
-          <th scope="row">2</th>
-          <td>Robert Martin</td>
-          <td><a href="/salaries/aide/3" class="btn btn-primary ember-view">Détail</a></td>
+        <tr th:each="salarie : ${salaries}">
+          <th scope="row">[[${salarie.id}]]</th>
+          <td>[[${salarie.nom}]]</td>
+          <td><a <a th:href="@{|/salaries/${salarie.id}|}" class="btn btn-primary ember-view">Détail</a></td>
         </tr>
         </tbody>
       </table>
