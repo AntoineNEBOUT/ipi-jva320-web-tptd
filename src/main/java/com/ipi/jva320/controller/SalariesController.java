@@ -1,7 +1,5 @@
 package com.ipi.jva320.controller;
 
-import java.time.LocalDate;
-import java.util.Arrays;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,6 +57,9 @@ public class SalariesController {
     @GetMapping("/{id}")
     public String detailSalaries(final ModelMap model, @PathVariable Long id) {
         SalarieAideADomicile salarieAideADomicile = salarieAideADomicileService.getSalarie(id);
+        if (salarieAideADomicile == null) { // Gère le cas où le salarié n'existe pas dans la base de données
+            return "redirect:/";
+        }
         model.put("salarie", salarieAideADomicile);
         model.put("nb_salaries", salarieAideADomicileService.countSalaries());
         return "detail_Salarie";
@@ -73,27 +74,25 @@ public class SalariesController {
     }
 
     @PostMapping("/save")
-    public String creerSalarie(SalarieAideADomicile salarieAideADomicile, final ModelMap model)
-            throws EntityExistsException, SalarieException {
+    public String creerSalarie(SalarieAideADomicile salarieAideADomicile, final ModelMap model) throws EntityExistsException, SalarieException {
         salarieAideADomicileService.creerSalarieAideADomicile(salarieAideADomicile);
         model.put("salarie", salarieAideADomicile);
         model.put("nb_salaries", salarieAideADomicileService.countSalaries());
-        return "redirect:/";
+        return "redirect:/salaries";
     }
 
     @PostMapping("/{id}")
-    public String modifierSalarie(SalarieAideADomicile salarieAideADomicile, final ModelMap model)
-            throws EntityExistsException, SalarieException {
+    public String modifierSalarie(SalarieAideADomicile salarieAideADomicile, final ModelMap model) throws EntityExistsException, SalarieException {
         salarieAideADomicileService.updateSalarieAideADomicile(salarieAideADomicile);
         model.put("salarie", salarieAideADomicile);
         model.put("nb_salaries", salarieAideADomicileService.countSalaries());
-        return "detail_Salarie";
+        return "redirect:/salaries";
     }
 
     @GetMapping("/{id}/delete")
     public String supprimerSalarie(@PathVariable Long id) throws EntityExistsException, SalarieException {
         salarieAideADomicileService.deleteSalarieAideADomicile(id);
-        return "redirect:/";
+        return "redirect:/salaries";
     }
 
 }
