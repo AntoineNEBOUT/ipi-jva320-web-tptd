@@ -47,6 +47,10 @@ public class SalariesController {
             model.put("sortProperty", sortProperty);
         } else {
             model.put("salaries", salarieAideADomicileService.getSalaries(nom.get(), pageable));
+            model.put("page", 0);
+            model.put("size", 10);
+            model.put("sortDirection", "ASC");
+            model.put("sortProperty", "nom");
         }
         model.put("nb_salaries", salarieAideADomicileService.countSalaries());
         return "list";
