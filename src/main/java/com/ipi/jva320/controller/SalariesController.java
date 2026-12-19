@@ -27,8 +27,6 @@ public class SalariesController {
     @Autowired
     SalarieAideADomicileService salarieAideADomicileService;
 
-    // SalarieAideADomicile salarieAideADomicile;
-
     @GetMapping("")
     public String salaries(
             final ModelMap model,
